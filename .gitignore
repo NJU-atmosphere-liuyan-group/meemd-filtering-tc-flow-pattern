@@ -1,4 +1,4 @@
-outputs*/
+/outputs*/
 *.egg-info/
 .tmp/
 build/
