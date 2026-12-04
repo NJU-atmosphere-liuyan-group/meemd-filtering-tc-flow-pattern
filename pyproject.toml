@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meemd-tc"
+version = "0.3.0"
+description = "Python paired-noise spatial EMD and tropical cyclone classification"
+requires-python = ">=3.10"
+dependencies = [
+  "EMD-signal==1.6.4",
+  "numpy>=1.22,<2",
+  "scipy>=1.7,<2",
+  "h5py>=3.6,<4",
+  "pyproj>=3.0,<4",
+]
+
+[project.optional-dependencies]
+fast = ["numba>=0.56"]
+
+[project.scripts]
+meemd-tc = "meemd_tc.cli:main"
+meemd-filter = "meemd_tc.field_cli:main"
+
+[tool.setuptools.packages.find]
+include = ["meemd_tc*"]
